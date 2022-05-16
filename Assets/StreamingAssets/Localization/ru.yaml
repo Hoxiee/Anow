@@ -1,0 +1,90 @@
+# Русский
+
+# BASE
+anow: ANOW
+base.enable: Включить
+base.disable: Выключить
+base.back: Назад
+base.unknown: Неизвестно
+
+# MENU MAIN
+menu.main.button.play: ИГРА
+menu.main.button.mods: МОДИФИКАЦИИ
+menu.main.button.settings: НАСТРОЙКИ
+menu.main.button.editor: РЕДАКТОР
+menu.main.button.exit: ВЫХОД
+
+# MENU SETTINGS
+menu.settings.menu_name: НАСТРОЙКИ
+menu.settings.tab.game: ИГРА
+menu.settings.tab.control: УПРАВЛЕНИЕ
+menu.settings.tab.video: ВИДЕО
+menu.settings.tab.sound: ЗВУК
+menu.settings.tab.mods: МОДЫ
+menu.settings.header.game: ИГРА
+menu.settings.header.online: ОНЛАЙН
+menu.settings.header.movement: ДВИЖЕНИЕ
+menu.settings.header.display: ДИСПЛЕЙ
+menu.settings.header.quality: КАЧЕСТВО
+menu.settings.header.sounds: ЗВУКИ
+menu.settings.header.mods: МОДЫ
+menu.settings.setting.language: Язык
+menu.settings.setting.fps_counter: Счетчик FPS
+menu.settings.setting.discordRP: Discord Rich Presence
+menu.settings.setting.display_mode: Режим Отображения
+menu.settings.setting.resolution: Разрешение
+menu.settings.setting.vsync: Вертикальная синхронизация
+menu.settings.setting.fps: FPS
+
+# MENU MODS
+menu.mod_manager.menu_name: МОДИФИКАЦИИ
+menu.mod_manager.tab.discover: ИССЛЕДОВАТЬ
+menu.mod_manager.tab.collection: КОЛЛЕКЦИЯ
+menu.mod_manager.tab.profile: ПРОФИЛЬ
+menu.mod_manager.by: "Автор:"
+menu.mod_manager.not_loaded: Не загружено
+menu.mod_manager.no_mods: НЕТ МОДИФИКАЦИЙ
+menu.mod_manager.control_bar.components: КОМПОНЕНТЫ
+menu.mod_manager.control_bar.description: ОПИСАНИЕ
+
+# MENU CHARACTER SELECTION
+menu.character_selection.menu_name: ВЫБОР ПЕРСОНАЖА
+
+# MENU LOBBY
+menu.lobby.menu_name: ЛОББИ
+menu.lobby.tab.connect: ПОДКЛЮЧИТЬСЯ
+menu.lobby.tab.explore: ИССЛЕДОВАТЬ
+menu.lobby.button.create: СОЗДАТЬ
+menu.lobby.button.connect: ПОДКЛЮЧИТЬСЯ
+menu.lobby.input.room_name.placeholder: Название комнаты...
+
+# IN-GAME MENU CHARACTER
+menu.ingame.character.tab.profile: PROFILE
+menu.ingame.character.tab.inventory: INVENTORY
+menu.ingame.character.tab.weapon: WEAPON
+menu.ingame.character.tab.skills: SKILLS
+
+# EDITOR MAIN TABS
+editor.main.tab.general: ОСНОВНОЕ
+editor.main.tab.components: КОМПОНЕНТЫ
+editor.main.tab.save: СОХРАНИТЬ
+editor.main.tab.exit: ВЫЙТИ
+
+# EDITOR MAIN GENERAL
+editor.main.general.main.header: ОСНОВНАЯ ИНФОРМАЦИЯ
+editor.main.general.main.field.id: ID
+editor.main.general.main.field.id.placeholder: Введите ID...
+editor.main.general.main.field.name: НАЗВАНИЕ
+editor.main.general.main.field.name.placeholder: Введите название...
+editor.main.general.main.field.version: ВЕРСИЯ
+editor.main.general.main.field.version.placeholder: Введите версию...
+editor.main.general.main.field.author: АВТОР
+editor.main.general.main.field.author.placeholder: Введите имя автора...
+editor.main.general.main.field.author_link: ССЫЛКА НА АВТОРА
+editor.main.general.main.field.author_link.placeholder: Введите ссылку для обратной связи...
+editor.main.general.description.header: ОПИСАНИЕ
+editor.main.general.description.placeholder: Введите описание...
+
+# EDITOR MAIN COMPONENTS
+editor.main.components.component.button.edit: РЕДАКТИРОВАТЬ
+editor.main.components.component.button.delete: УДАЛИТЬ

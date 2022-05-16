@@ -1,0 +1,81 @@
+# 汉语
+
+# BASE
+anow: ABOBA
+base.enable: 启用
+base.disable: 禁用
+base.back: 背部
+base.unknown: 未知
+
+# MENU MAIN
+menu.main.button.play: 游戏
+menu.main.button.mods: 游戏修改
+menu.main.button.settings: 设置
+menu.main.button.editor: 编辑
+menu.main.button.exit: 出口
+
+# MENU SETTINGS
+menu.settings.menu_name: 设置
+menu.settings.tab.game: 游戏
+menu.settings.tab.control: 控制
+menu.settings.tab.video: 视频
+menu.settings.tab.sound: 声音
+menu.settings.tab.mods: 游戏修改
+menu.settings.header.game: 游戏
+menu.settings.header.online: 网上
+menu.settings.header.movement: 运动
+menu.settings.header.display: 屏幕
+menu.settings.header.quality: 品质
+menu.settings.header.sounds: 声音
+menu.settings.header.mods: 游戏修改
+menu.settings.setting.language: 语言
+menu.settings.setting.fps_counter: FPS计数器
+menu.settings.setting.discordRP: Discord Rich Presence
+menu.settings.setting.display_mode: 显示模式
+menu.settings.setting.resolution: 决议案
+menu.settings.setting.vsync: 垂直同步
+menu.settings.setting.fps: FPS
+
+# MENU MOD MANAGER
+menu.mod_manager.menu_name: 游戏修改
+menu.mod_manager.tab.discover: 发现
+menu.mod_manager.tab.collection: 收藏
+menu.mod_manager.tab.profile: 轮廓
+menu.mod_manager.by: "作者:"
+menu.mod_manager.not_loaded: 未加载
+menu.mod_manager.no_mods: 没有修改
+menu.mod_manager.control_bar.components: 组件
+menu.mod_manager.control_bar.description: 资料描述
+
+# MENU LOBBY
+menu.lobby.menu_name: 大堂
+menu.lobby.tab.connect: 连接
+menu.lobby.tab.explore: 探索
+menu.lobby.button.create: 创建
+menu.lobby.button.connect: 连接
+menu.lobby.input.room_name.placeholder: 房间名称。 . .
+
+# EDITOR MAIN TABS
+editor.main.tab.general: 一般事务
+editor.main.tab.components: 组件
+editor.main.tab.save: 储蓄
+editor.main.tab.exit: 出口；出口
+
+# EDITOR MAIN GENERAL
+editor.main.general.main.header: 主要资料
+editor.main.general.main.field.id: ID
+editor.main.general.main.field.id.placeholder: 输入ID。..
+editor.main.general.main.field.name: 姓名
+editor.main.general.main.field.name.placeholder: 输入名称。..
+editor.main.general.main.field.version: 版本
+editor.main.general.main.field.version.placeholder: 输入版本。..
+editor.main.general.main.field.author: 作者
+editor.main.general.main.field.author.placeholder: 输入作者姓名。..
+editor.main.general.main.field.author_link: 作者链接
+editor.main.general.main.field.author_link.placeholder: 输入链接进行反馈。..
+editor.main.general.description.header: 资料描述
+editor.main.general.description.placeholder: 类型描述。 . .
+
+# EDITOR MAIN COMPONENTS
+editor.main.components.component.button.edit: 编辑
+editor.main.components.component.button.delete: 删除

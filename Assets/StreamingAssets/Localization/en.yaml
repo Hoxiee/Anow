@@ -1,0 +1,90 @@
+# English
+
+# BASE
+anow: ANOW
+base.enable: Enable
+base.disable: Disable
+base.back: Back
+base.unknown: Unknown
+
+# MENU MAIN
+menu.main.button.play: PLAY
+menu.main.button.mods: MODS
+menu.main.button.settings: SETTINGS
+menu.main.button.editor: EDITOR
+menu.main.button.exit: EXIT
+
+# MENU SETTINGS
+menu.settings.menu_name: SETTINGS
+menu.settings.tab.game: GAME
+menu.settings.tab.control: CONTROL
+menu.settings.tab.video: VIDEO
+menu.settings.tab.sound: SOUND
+menu.settings.tab.mods: MODS
+menu.settings.header.game: GAME
+menu.settings.header.online: ONLINE
+menu.settings.header.movement: MOVEMENT
+menu.settings.header.display: DISPLAY
+menu.settings.header.quality: QUALITY
+menu.settings.header.sounds: SOUNDS
+menu.settings.header.mods: MODS
+menu.settings.setting.language: Language
+menu.settings.setting.fps_counter: FPS Counter
+menu.settings.setting.discordRP: Discord Rich Presence
+menu.settings.setting.display_mode: Display Mode
+menu.settings.setting.resolution: Resolution
+menu.settings.setting.vsync: VSync
+menu.settings.setting.fps: FPS
+
+# MENU MODS
+menu.mod_manager.menu_name: MODS
+menu.mod_manager.tab.discover: DISCOVER
+menu.mod_manager.tab.collection: COLLECTION
+menu.mod_manager.tab.profile: PROFILE
+menu.mod_manager.by: By
+menu.mod_manager.not_loaded: Not loaded
+menu.mod_manager.no_mods: NO MODS
+menu.mod_manager.control_bar.components: COMPONENTS
+menu.mod_manager.control_bar.description: DESCRIPTION
+
+# MENU CHARACTER SELECTION
+menu.character_selection.menu_name: CHARACTER SELECTION
+
+# MENU LOBBY
+menu.lobby.menu_name: LOBBY
+menu.lobby.tab.connect: CONNECT
+menu.lobby.tab.explore: EXPLORE
+menu.lobby.button.create: CREATE
+menu.lobby.button.connect: CONNECT
+menu.lobby.input.room_name.placeholder: Room name...
+
+# IN-GAME MENU CHARACTER
+menu.ingame.character.tab.profile: PROFILE
+menu.ingame.character.tab.inventory: INVENTORY
+menu.ingame.character.tab.weapon: WEAPON
+menu.ingame.character.tab.skills: SKILLS
+
+# EDITOR MAIN TABS
+editor.main.tab.general: A_GENERAL
+editor.main.tab.components: COMPONENTS
+editor.main.tab.save: SAVE
+editor.main.tab.exit: EXIT
+
+# EDITOR MAIN GENERAL
+editor.main.general.main.header: MAIN INFORMATION
+editor.main.general.main.field.id: ID
+editor.main.general.main.field.id.placeholder: Enter ID...
+editor.main.general.main.field.name: NAME
+editor.main.general.main.field.name.placeholder: Enter name...
+editor.main.general.main.field.version: VERSION
+editor.main.general.main.field.version.placeholder: Enter version...
+editor.main.general.main.field.author: AUTHOR
+editor.main.general.main.field.author.placeholder: Enter author name...
+editor.main.general.main.field.author_link: AUTHOR LINK
+editor.main.general.main.field.author_link.placeholder: Enter link for feedback...
+editor.main.general.description.header: DESCRIPTION
+editor.main.general.description.placeholder: Type description...
+
+# EDITOR MAIN COMPONENTS
+editor.main.components.component.button.edit: EDIT
+editor.main.components.component.button.delete: DELETE
