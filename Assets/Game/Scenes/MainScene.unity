@@ -8177,10 +8177,6 @@ PrefabInstance:
       propertyPath: _resolution.y
       value: 768
       objectReference: {fileID: 0}
-    - target: {fileID: 2655980796158823184, guid: 1193fea6a5933e047a0dec9ea319ed41, type: 3}
-      propertyPath: loadFromPlayerPrefs
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6532537553431049351, guid: 1193fea6a5933e047a0dec9ea319ed41, type: 3}
       propertyPath: m_RootOrder
       value: 5
