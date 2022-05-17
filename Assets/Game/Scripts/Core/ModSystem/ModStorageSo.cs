@@ -7,6 +7,10 @@ namespace Game.Scripts.Core.ModSystem
     [CreateAssetMenu(menuName = "Anow/Mod System/Mod Storage", fileName = "ModStorage", order = 51)]
     public class ModStorageSo : ScriptableObject
     {
+#if UNITY_EDITOR
+        [Button("Open Mods Folder", "OpenModsFolder")] public bool openModsFolder;
+#endif
+
         [Foldout("MODS", false)] [SerializeField] private List<Mod> mods = new();
 
         public List<Mod> Mods => mods;
@@ -30,5 +34,12 @@ namespace Game.Scripts.Core.ModSystem
             
             mods.Remove(mod);
         }
+
+#if UNITY_EDITOR
+        public void OpenModsFolder()
+        {
+            UnityEditor.EditorUtility.RevealInFinder(ModSystemConfig.ModDirectory);
+        }
+#endif
     }
 }

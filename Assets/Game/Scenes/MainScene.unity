@@ -7455,7 +7455,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2135836538}
   - component: {fileID: 2135836539}
-  - component: {fileID: 2135836540}
   m_Layer: 0
   m_Name: '[DEBUG]'
   m_TagString: Untagged
@@ -7492,18 +7491,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   eventSystemPrefab: {fileID: 7232002599315255413, guid: e36664ec0216e884f9fc8a73f677b238, type: 3}
---- !u!114 &2135836540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2135836537}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 131ddeb5b3cd41e8bf8d70f94a31186f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!222 &792396185952187017
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8177,6 +8164,18 @@ PrefabInstance:
     - target: {fileID: 1413762418045461294, guid: 1193fea6a5933e047a0dec9ea319ed41, type: 3}
       propertyPath: m_Name
       value: '[GameSettings]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2655980796158823184, guid: 1193fea6a5933e047a0dec9ea319ed41, type: 3}
+      propertyPath: _displayMode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2655980796158823184, guid: 1193fea6a5933e047a0dec9ea319ed41, type: 3}
+      propertyPath: _resolution.x
+      value: 1280
+      objectReference: {fileID: 0}
+    - target: {fileID: 2655980796158823184, guid: 1193fea6a5933e047a0dec9ea319ed41, type: 3}
+      propertyPath: _resolution.y
+      value: 720
       objectReference: {fileID: 0}
     - target: {fileID: 6532537553431049351, guid: 1193fea6a5933e047a0dec9ea319ed41, type: 3}
       propertyPath: m_RootOrder

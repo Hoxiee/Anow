@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using EasyButtons.Editor;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
 [CustomEditor(typeof(Object), true, isFallback = true)]
 [CanEditMultipleObjects]
+// ReSharper disable once CheckNamespace
 public class FoldoutEditor : Editor
 {
     #region Members
@@ -17,13 +17,10 @@ public class FoldoutEditor : Editor
     private readonly List<MethodInfo> _methods = new();
     private bool _initialized;
     #endregion
-    
-    private ButtonsDrawer _buttonsDrawer;
 
     private void OnEnable()
     {
         _initialized = false;
-        _buttonsDrawer = new ButtonsDrawer(target);
     }
 
     private void OnDisable()
@@ -181,8 +178,6 @@ public class FoldoutEditor : Editor
                 _initialized = true;
             }
         }
-        
-        _buttonsDrawer.DrawButtons(targets);
     }
 
     public void HandleFoldProp(SerializedProperty prop)

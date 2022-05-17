@@ -1,33 +1,30 @@
 ﻿using System.IO;
-using EasyButtons;
 using Game.Scripts.Core.ModSystem;
 using UnityEditor;
 using UnityEngine;
 
-namespace Game.Scripts._Debug.EditorTools
+namespace Game.Scripts._Debug.Editor
 {
     public class DebugModPacker : MonoBehaviour
     {
-#if UNITY_EDITOR
-        [Button(Spacing = ButtonSpacing.After | ButtonSpacing.Before)]
         private void OpenModsFolder()
         {
             EditorUtility.RevealInFinder(ModSystemConfig.ModDirectory);
         }
         
-        [Button("Pack all mods")]
+        // [Button("Pack all mods")]
         private void PackAll()
         {
             ModPacker.PackAllMods();
         }
         
-        [Button("Unpack all available mods")]
+        // [Button("Unpack all available mods")]
         private void UnpackAll()
         {
             ModPacker.UnpackAllAvailableMods();
         }
         
-        [Button("Pack mod", Spacing = ButtonSpacing.Before)]
+        // [Button("Pack mod", Spacing = ButtonSpacing.Before)]
         private void PackMod(string modFileName)
         {
             if (ModPacker.Pack(modFileName))
@@ -40,7 +37,7 @@ namespace Game.Scripts._Debug.EditorTools
             }
         }
         
-        [Button("Unpack mod", Spacing = ButtonSpacing.After)]
+        // [Button("Unpack mod", Spacing = ButtonSpacing.After)]
         private void UnpackMod(string modFileName)
         {
             if (ModPacker.Unpack(modFileName))
@@ -52,6 +49,5 @@ namespace Game.Scripts._Debug.EditorTools
                 Debug.LogError($"Mod <color=orange>{modFileName}</color> not contain in Mods folder");
             }
         }
-#endif
     }
 }

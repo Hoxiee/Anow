@@ -14,16 +14,23 @@ namespace Game.Scripts.Core.Localization
     {
         private static GameLocalization _instance;
 
-        [SerializeField] private bool initFromPlayerPrefs = true;
-        [Space]
+        [SerializeField] private bool loadFromPlayerPrefs = true;
+        
+        [Foldout("LANGUAGE")]
         [SerializeField] private string defaultLanguage = "en";
+        [SerializeField] private Language currentLanguage;
 
         public static Action LanguageUpdated;
 
-        public static Language CurrentLanguage { get; private set; }
+        // public static Language CurrentLanguage { get; private set; }
         public static List<Language> Languages { get; } = new();
 
         public static string DefaultLanguage => _instance.defaultLanguage;
+        public static Language CurrentLanguage
+        {
+            get => _instance.currentLanguage;
+            private set => _instance.currentLanguage = value;
+        }
 
         private void Awake()
         {
@@ -42,7 +49,7 @@ namespace Game.Scripts.Core.Localization
             LoadLanguages(false);
 
             string language;
-            if (initFromPlayerPrefs)
+            if (loadFromPlayerPrefs)
             {
                 language = PlayerPrefs.GetString("language", DefaultLanguage);
                 
@@ -134,10 +141,11 @@ namespace Game.Scripts.Core.Localization
             return loadedLanguage;
         }
 
+        [System.Serializable]
         public struct Language
         {
-            public string Code { get; } 
-            public string Name { get; private set; }
+            [field: SerializeField, ReadOnly] public string Code { get; private set; } 
+            [field: SerializeField, ReadOnly] public string Name { get; private set; }
             public Dictionary<string, string> Keys { get; private set; }
 
             private readonly string _languageFile;

@@ -8,18 +8,19 @@ namespace Game.Scripts.Core.ModSystem
     public class ModSystemConfig : ScriptableObject
     {
 #if SCRIPT_DEBUG
-        #if UNITY_STANDALONE
-            public static string ModDirectory => 
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Kato", "Anow", ".debug", "Mods");
+        #if UNITY_EDITOR
+            public static string ModDirectory => Path.Combine
+                (Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Kato", "Anow", ".debug", "Mods");
 
-            #if UNITY_EDITOR
             private void OnValidate()
             {
                 if (Directory.Exists(ModDirectory)) return;
     
                 Directory.CreateDirectory(ModDirectory);
             }
-            #endif
+        #elif UNITY_STANDALONE
+            public static string ModDirectory => Path.Combine
+                (Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Kato", "Anow", ".debug", "Mods");
         #elif UNITY_ANDROID
             public static string ModDirectory => Path.Combine(Application.persistentDataPath, ".debug", "Mods");
         #endif
