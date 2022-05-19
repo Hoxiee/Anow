@@ -26,8 +26,6 @@ namespace Game.Scripts.Components.General.Animator
             _spriteRenderer.transform.localPosition = new Vector3(
                 _position.x + CurrentAnimation.Clips[CurrentFrame].Offset.x,
                 _position.y + CurrentAnimation.Clips[CurrentFrame].Offset.y);
-            
-            Debug.LogWarning($"[SPRITE RENDERER][{CurrentAnimation.Name}] Current: {CurrentFrame}, Next: {NextFrame}");
         }
 
 #if UNITY_EDITOR && ODIN_INSPECTOR

@@ -27,8 +27,6 @@ namespace Game.Scripts.Components.General.Animator
             _image.transform.localPosition = new Vector3(
                 _position.x + CurrentAnimation.Clips[CurrentFrame].Offset.x,
                 _position.y + CurrentAnimation.Clips[CurrentFrame].Offset.y);
-            
-            Debug.LogWarning($"[IMAGE RENDERER][{CurrentAnimation.Name}] Current: {CurrentFrame}, Next: {NextFrame}");
         }
         
 #if UNITY_EDITOR && ODIN_INSPECTOR
