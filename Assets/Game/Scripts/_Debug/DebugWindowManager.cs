@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,17 +15,15 @@ namespace Game.Scripts._Debug
         [Header("General")]
         [SerializeField] private bool activeInput = true;
         
-        [Foldout("Window Selector")]
-        [SerializeField] private DebugWindow windowSelector;
+        [FoldoutGroup("Window Selector"), SerializeField] private DebugWindow windowSelector;
         
-        [Foldout("Windows")]
-        [SerializeField] private RectTransform windowContent;
-        [SerializeField] private List<DebugWindow> windows;
-        [ReadOnly] [SerializeField] private List<DebugWindow> windowObjects;
+        [FoldoutGroup("Windows"), SerializeField] private RectTransform windowContent;
+        [FoldoutGroup("Windows"), SerializeField] private List<DebugWindow> windows;
+        [FoldoutGroup("Window Selector"), ShowInInspector] private List<DebugWindow> _windowObjects;
 
         public static RectTransform WindowContent => _instance.windowContent;
         public static List<DebugWindow> Windows => _instance.windows;
-        public static List<DebugWindow> WindowObjects => _instance.windowObjects;
+        public static List<DebugWindow> WindowObjects => _instance._windowObjects;
 
         internal bool ActiveInput
         {

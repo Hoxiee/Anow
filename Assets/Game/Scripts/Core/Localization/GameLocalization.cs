@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Game.Scripts.Core.Utility;
 using UnityEngine;
+using YamlDotNet.Serialization;
+#if ODIN_INSPECTOR
+using Sirenix.OdinInspector;
+#endif
 
 namespace Game.Scripts.Core.Localization
 {
@@ -15,14 +18,12 @@ namespace Game.Scripts.Core.Localization
         private static GameLocalization _instance;
 
         [SerializeField] private bool loadFromPlayerPrefs = true;
-        
-        [Foldout("LANGUAGE")]
+        [Space]
         [SerializeField] private string defaultLanguage = "en";
         [SerializeField] private Language currentLanguage;
 
         public static Action LanguageUpdated;
 
-        // public static Language CurrentLanguage { get; private set; }
         public static List<Language> Languages { get; } = new();
 
         public static string DefaultLanguage => _instance.defaultLanguage;
@@ -141,11 +142,17 @@ namespace Game.Scripts.Core.Localization
             return loadedLanguage;
         }
 
-        [System.Serializable]
+        [Serializable]
         public struct Language
         {
-            [field: SerializeField, ReadOnly] public string Code { get; private set; } 
-            [field: SerializeField, ReadOnly] public string Name { get; private set; }
+#if ODIN_INSPECTOR
+            [field: ShowInInspector, ReadOnly] public string Code { get; private set; }
+            [field: ShowInInspector, ReadOnly] public string Name { get; private set; }
+#else
+            [field: SerializeField] public string Code { get; private set; }
+            [field: SerializeField] public string Name { get; private set; }
+#endif
+
             public Dictionary<string, string> Keys { get; private set; }
 
             private readonly string _languageFile;
@@ -175,8 +182,13 @@ namespace Game.Scripts.Core.Localization
             {
                 if (string.IsNullOrEmpty(_languageFile)) return;
 
-                Keys = YamlDeserializer.TryDeserialize<Dictionary<string, string>>(
-                    new FileInfo(_languageFile).OpenText());
+                // Keys = YamlDeserializer.TryDeserialize<Dictionary<string, string>>(
+                //     new FileInfo(_languageFile).OpenText());
+
+                Keys = new DeserializerBuilder()
+                    .IgnoreUnmatchedProperties()
+                    .Build()
+                    .Deserialize<Dictionary<string, string>>(new FileInfo(_languageFile).OpenText());
             }
 
             public string GetString(string key)

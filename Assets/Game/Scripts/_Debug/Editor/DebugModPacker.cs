@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using Game.Scripts.Core.ModSystem;
+using Game.Scripts.Core.ModSystem.Loaders;
 using UnityEditor;
 using UnityEngine;
 

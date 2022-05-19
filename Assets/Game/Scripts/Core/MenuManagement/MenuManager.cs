@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using UnityEngine;
+#if ODIN_INSPECTOR
+using Sirenix.OdinInspector;
+#endif
 
 namespace Game.Scripts.Core.MenuManagement
 {
@@ -10,18 +13,27 @@ namespace Game.Scripts.Core.MenuManagement
     {
         private static MenuManager _instance;
 
-        [Foldout("Menu")]
-        [SerializeField, ReadOnly] private Menu currentMenu;
+#if ODIN_INSPECTOR
+        [FoldoutGroup("MENU"), ShowInInspector] private Menu _currentMenu;
+        [FoldoutGroup("MENU"), SerializeField] private Menu startingMenu;
+        [FoldoutGroup("MENU"), SerializeField] private Canvas canvasUI;
+        [FoldoutGroup("MENU"), SerializeField] private Menu[] menus;
+        
+        [FoldoutGroup("DIALOG"), SerializeField] private Dialog dialog;
+#else
+        [Header("MENU")]
+        [SerializeField] private Menu _currentMenu;
         [SerializeField] private Menu startingMenu;
         [SerializeField] private Canvas canvasUI;
         [SerializeField] private Menu[] menus;
 
-        [Foldout("Dialog")]
+        [Header("DIALOG")]
         [SerializeField] private Dialog dialog;
+#endif
 
         public static bool HasOnScene => _instance != null;
         public static bool HasLast => _instance._history.Count > 0;
-        public static Menu CurrentMenu => _instance.currentMenu;
+        public static Menu CurrentMenu => _instance._currentMenu;
         public static IEnumerable<Menu> Menus => _instance.menus;
 
         private readonly List<Menu> _menuObjects = new();
@@ -55,11 +67,11 @@ namespace Game.Scripts.Core.MenuManagement
 
         private void Update()
         {
-            if (currentMenu == null) return;
+            if (_currentMenu == null) return;
             
-            if (currentMenu.gameObject.activeSelf == false)
+            if (_currentMenu.gameObject.activeSelf == false)
             {
-                currentMenu = null;
+                _currentMenu = null;
             }
         }
 
@@ -82,14 +94,14 @@ namespace Game.Scripts.Core.MenuManagement
             {
                 if (menu is not T) continue;
                 
-                if (_instance.currentMenu != null)
+                if (_instance._currentMenu != null)
                 {
                     if (remember)
                     {
-                        _instance._history.Push(_instance.currentMenu);
+                        _instance._history.Push(_instance._currentMenu);
                     }
 
-                    _instance.currentMenu.Hide();
+                    _instance._currentMenu.Hide();
                 }
 
                 ShowOrInstantiate(menu);
@@ -98,14 +110,14 @@ namespace Game.Scripts.Core.MenuManagement
 
         public static void Show(Menu menu, bool remember = true)
         {
-            if (_instance.currentMenu != null)
+            if (_instance._currentMenu != null)
             {
                 if (remember)
                 {
-                    _instance._history.Push(_instance.currentMenu);
+                    _instance._history.Push(_instance._currentMenu);
                 }
 
-                _instance.currentMenu.Hide();
+                _instance._currentMenu.Hide();
             }
             
             ShowOrInstantiate(menu);
@@ -120,14 +132,14 @@ namespace Game.Scripts.Core.MenuManagement
 
             if (menu == null) return false;
 
-            if (_instance.currentMenu != null)
+            if (_instance._currentMenu != null)
             {
                 if (remember)
                 {
-                    _instance._history.Push(_instance.currentMenu);
+                    _instance._history.Push(_instance._currentMenu);
                 }
                 
-                _instance.currentMenu.Hide();
+                _instance._currentMenu.Hide();
             }
 
             ShowOrInstantiate(menu);
@@ -146,7 +158,7 @@ namespace Game.Scripts.Core.MenuManagement
             if (closeIfNot)
             {
                 _instance._history.Clear();
-                _instance.currentMenu.Hide();
+                _instance._currentMenu.Hide();
             }
         }
 
@@ -154,16 +166,16 @@ namespace Game.Scripts.Core.MenuManagement
         {
             if (_instance._menuObjects.Exists(obj => obj.GetType() == menu.GetType()))
             {
-                _instance.currentMenu = _instance._menuObjects.First(menuObj => menuObj.GetType() == menu.GetType());
-                _instance.currentMenu.Show();
+                _instance._currentMenu = _instance._menuObjects.First(menuObj => menuObj.GetType() == menu.GetType());
+                _instance._currentMenu.Show();
             }
             else
             {
                 var menuObj = Instantiate(menu, _instance.canvasUI.transform);
                 _instance._menuObjects.Add(menuObj);
 
-                _instance.currentMenu = menuObj;
-                _instance.currentMenu.Show();
+                _instance._currentMenu = menuObj;
+                _instance._currentMenu.Show();
             }
         }
         

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Game.Scripts.Core.ModSystem
@@ -7,11 +9,8 @@ namespace Game.Scripts.Core.ModSystem
     [CreateAssetMenu(menuName = "Anow/Mod System/Mod Storage", fileName = "ModStorage", order = 51)]
     public class ModStorageSo : ScriptableObject
     {
-#if UNITY_EDITOR
-        [Button("Open Mods Folder", "OpenModsFolder")] public bool openModsFolder;
-#endif
-
-        [Foldout("MODS", false)] [SerializeField] private List<Mod> mods = new();
+        [FoldoutGroup("MODS"), ListDrawerSettings(ShowIndexLabels = false, DraggableItems = false)] 
+        [SerializeField] private List<Mod> mods = new();
 
         public List<Mod> Mods => mods;
         public int ModCount => mods.Count;
@@ -23,8 +22,15 @@ namespace Game.Scripts.Core.ModSystem
 
         public void AddMod(Mod mod)
         {
-            if (mods.Contains(mod)) return;
-            
+            if (mods.Contains(mod) || mods.Select(m => m.Id).Contains(mod.Id))
+            {
+                #if SCRIPT_DEBUG
+                Debug.LogWarning($"[MOD STORAGE] Unable to add \"{mod.Id}\" mod because a mod with similar ID has already been loaded");
+                #endif
+                
+                return;
+            }
+
             mods.Add(mod);
         }
 
@@ -36,6 +42,7 @@ namespace Game.Scripts.Core.ModSystem
         }
 
 #if UNITY_EDITOR
+        [Button("Open Mods Folder", ButtonSizes.Medium)]
         public void OpenModsFolder()
         {
             UnityEditor.EditorUtility.RevealInFinder(ModSystemConfig.ModDirectory);

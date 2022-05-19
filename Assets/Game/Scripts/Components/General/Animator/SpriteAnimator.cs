@@ -1,148 +1,69 @@
-﻿using System;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine;
+#if ODIN_INSPECTOR
+using Sirenix.OdinInspector;
+#endif
 
 namespace Game.Scripts.Components.General.Animator
 {
-    [DisallowMultipleComponent]
-    [AddComponentMenu("Kato/Game/Sprite Animator", 36)]
-    public sealed class SpriteAnimator : MonoBehaviour
+    [RequireComponent(typeof(SpriteRenderer))]
+    [AddComponentMenu("Kato/Game/Animator/Px Sprite Animator", 36)]
+    public class SpriteAnimator : PxAnimator
     {
-        [SerializeField] private Sprite defaultSprite;
-        
-        private Dictionary<string, PixelAnimation> _animations;
         private SpriteRenderer _spriteRenderer;
-        private Image _image;
+        private Vector3 _position;
 
-        internal Action<string> AnimationStarted, AnimationChanged, AnimationStopped;
-        internal Action<int> FrameChanged;
-        internal Action AnimationFinished;
-
-        internal string CurrentState { get; private set; } = string.Empty;
-        internal float AnimationSpeed { get; private set; } = 1f;
-        internal bool IsRepeated { get; private set; }
-        internal int CurrentFrame { get; private set; }
-
-        internal float AnimationFramerate => _animations[CurrentState].Framerate;
-        internal float AnimationDuration => _animations[CurrentState].Frames.Count / AnimationFramerate;
-        internal float AnimationLength => _animations[CurrentState].Frames.Count;
-
-        private void OnEnable()
+        protected override void Awake()
         {
-            ContinueAnimation();
-        }
-
-        private void OnDisable()
-        {
-            StopAnimation();
-        }
-
-        internal void Init(Dictionary<string, PixelAnimation> animationFrames)
-        {
-            _animations = animationFrames;
-
-            if (TryGetComponent(out _image) == false)
-            {
-                _spriteRenderer = GetComponent<SpriteRenderer>();
-            }
-        }
-
-        internal void ContinueAnimation()
-        {
-            if (string.IsNullOrEmpty(CurrentState) == false)
-            {
-                InvokeRepeating(nameof(Animate), 0, 1.0f / AnimationFramerate / AnimationSpeed);
-            }
-        }
-
-        internal bool StartAnimation(string state, bool repeated = true)
-        {
-            CurrentFrame = 0;
-            IsRepeated = repeated;
+            base.Awake();
             
-            StopAnimation();
-            if (SetState(state) == false) return false;
-            ContinueAnimation();
-
-            AnimationStarted?.Invoke(CurrentState);
-
-            return true;
+            _spriteRenderer = GetComponent<SpriteRenderer>();
+            _position = _spriteRenderer.transform.localPosition;
         }
 
-        internal void StopAnimation()
+        protected override void RenderFrame()
         {
+            _spriteRenderer.sprite = CurrentAnimation.Clips[CurrentFrame].Sprite;
+            _spriteRenderer.transform.localPosition = new Vector3(
+                _position.x + CurrentAnimation.Clips[CurrentFrame].Offset.x,
+                _position.y + CurrentAnimation.Clips[CurrentFrame].Offset.y);
+            
+            Debug.LogWarning($"[SPRITE RENDERER][{CurrentAnimation.Name}] Current: {CurrentFrame}, Next: {NextFrame}");
+        }
+
+#if UNITY_EDITOR && ODIN_INSPECTOR
+        [FoldoutGroup("DEBUG")]
+        [Button("Start animation", ButtonStyle.FoldoutButton), EnableIf("@UnityEngine.Application.isPlaying")]
+        private void DebugStartAnimation(string animationName, bool startRepeated)
+        {
+            Debug.Log($"[DEBUG] Starting \"{animationName}\" animation");
+            _spriteRenderer ??= GetComponent<SpriteRenderer>();
+            StartAnimation(animationName, startRepeated);
+        }
+
+        [FoldoutGroup("DEBUG")]
+        [Button("Stop animation"), EnableIf("@UnityEngine.Application.isPlaying")]
+        private void DebugStopAnimation()
+        {
+            Debug.Log($"[DEBUG] Stopping current animation");
+            ResetAnimation();
             CancelInvoke();
-            ResetAnimationSpeed();
-            
-            AnimationStopped?.Invoke(CurrentState);
         }
 
-        internal void SetAnimationSpeed(float speed)
+        [FoldoutGroup("DEBUG")]
+        [Button("Continue animation"), EnableIf("@UnityEngine.Application.isPlaying")]
+        private void DebugContinueAnimation()
         {
-            AnimationSpeed = speed;
-            
-            CancelInvoke();
+            Debug.Log($"[DEBUG] Current animation continued");
             ContinueAnimation();
         }
 
-        private bool SetState(string state)
+        [FoldoutGroup("DEBUG")]
+        [Button("Pause animation"), EnableIf("@UnityEngine.Application.isPlaying")]
+        private void DebugPauseAnimation()
         {
-            CurrentState = string.Empty;
-            CurrentFrame = 0;
-
-            if (_animations.ContainsKey(state) == false || _animations[state].Frames.Count < 1)
-            {
-                if (_image == null && defaultSprite != null)
-                {
-                    _spriteRenderer.sprite = defaultSprite;
-                }
-                
-                AnimationChanged?.Invoke(CurrentState);
-                return false;
-            }
-
-            CurrentState = state;
-            
-            AnimationChanged?.Invoke(CurrentState);
-
-            return true;
+            Debug.Log($"[DEBUG] Current animation paused");
+            PauseAnimation();
         }
-
-        internal void ResetAnimationSpeed()
-        {
-            AnimationSpeed = 1f;
-        }
-
-        private void Animate()
-        {
-            if (_animations.Count == 0) return;
-
-            if (_image != null)
-            {
-                _image.sprite = _animations[CurrentState].Frames[CurrentFrame];
-            }
-            else
-            {
-                _spriteRenderer.sprite = _animations[CurrentState].Frames[CurrentFrame];
-                
-                _spriteRenderer.transform.localPosition = _animations[CurrentState].Offset[CurrentFrame];
-            }
-
-            FrameChanged?.Invoke(CurrentFrame);
-            
-            CurrentFrame = CurrentFrame >= _animations[CurrentState].Frames.Count - 1
-                ? 0
-                : CurrentFrame + 1;
-
-            if (CurrentFrame != 0) return;
-
-            if (IsRepeated == false)
-            {
-                StopAnimation();
-            }
-
-            AnimationFinished?.Invoke();
-        }
+#endif
     }
 }

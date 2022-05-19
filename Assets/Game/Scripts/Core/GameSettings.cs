@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Game.Scripts.Core
@@ -13,21 +14,19 @@ namespace Game.Scripts.Core
 
         [SerializeField] private bool loadFromPlayerPrefs = true;
 
-        [Foldout("GENERAL")]
         #if UNITY_STANDALONE
-        [SerializeField] private bool _discordRP = true;
+        [FoldoutGroup("GENERAL"), SerializeField] private bool _discordRP = true;
         #endif
-        [SerializeField] private bool _fpsCounter;
+        [FoldoutGroup("GENERAL"), SerializeField] private bool _fpsCounter;
 
-        [Foldout("GRAPHICS")]
         #if UNITY_STANDALONE
-        [SerializeField] private FullScreenMode _displayMode = FullScreenMode.FullScreenWindow;
-        [SerializeField] private Vector2 _resolution;
-        [SerializeField] private bool _vsync;
+        [FoldoutGroup("GRAPHICS"), SerializeField] private FullScreenMode _displayMode = FullScreenMode.FullScreenWindow;
+        [FoldoutGroup("GRAPHICS"), SerializeField] private Vector2 _resolution;
+        [FoldoutGroup("GRAPHICS"), SerializeField] private bool _vsync;
         #else
-        [SerializeField, ReadOnly] private Vector2 _resolution;
+        [FoldoutGroup("GRAPHICS"), ShowInInpector, ReadOnly] private Vector2 _resolution;
         #endif
-        [SerializeField] private int _fps = 60;
+        [FoldoutGroup("GRAPHICS"), SerializeField] private int _fps = 60;
 
         #endregion
 

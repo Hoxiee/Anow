@@ -627,7 +627,7 @@ PlayerSettings:
   webGLDecompressionFallback: 0
   scriptingDefineSymbols:
     Android: SCRIPT_DEBUG
-    Standalone: SCRIPT_DEBUG
+    Standalone: SCRIPT_DEBUG;ODIN_INSPECTOR;ODIN_INSPECTOR_3
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

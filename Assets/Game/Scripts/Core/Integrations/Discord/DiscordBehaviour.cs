@@ -1,6 +1,8 @@
 ﻿using System;
 using Discord;
 using Game.Scripts.Core.ModSystem;
+using Game.Scripts.Core.ModSystem.Loaders;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Game.Scripts.Core.Integrations.Discord
@@ -10,23 +12,19 @@ namespace Game.Scripts.Core.Integrations.Discord
     {
 #if UNITY_STANDALONE
         private static DiscordBehaviour _instance;
-
-        [Foldout("GENERAL")]
-        [SerializeField] private string state;
-        [SerializeField] private string details;
-        [SerializeField] private string largeImage;
-        [SerializeField] private string smallImage;
-
-        [Foldout("LOBBY")]
-        [SerializeField] private int party;
-        [SerializeField] private int partySize;
         
-        [Foldout("CONFIG")]
-        [SerializeField] private float repeatRate = 1;
-        [SerializeField] private float discordCheckRate = 2;
+        [FoldoutGroup("GENERAL"), SerializeField] private string state;
+        [FoldoutGroup("GENERAL"), SerializeField] private string details;
+        [FoldoutGroup("GENERAL"), SerializeField] private string largeImage;
+        [FoldoutGroup("GENERAL"), SerializeField] private string smallImage;
         
-        [Foldout("DISCORD")]
-        [SerializeField] private string clientID = "931459073143103538";
+        [FoldoutGroup("LOBBY"), SerializeField] private int party;
+        [FoldoutGroup("LOBBY"), SerializeField] private int partySize;
+        
+        [FoldoutGroup("CONFIG"), SerializeField] private float repeatRate = 1;
+        [FoldoutGroup("CONFIG"), SerializeField] private float discordCheckRate = 2;
+        
+        [FoldoutGroup("DISCORD"), SerializeField] private string clientID = "931459073143103538";
 
         private long _timeStart;
         

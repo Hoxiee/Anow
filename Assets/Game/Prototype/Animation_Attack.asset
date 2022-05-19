@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f87eea0713974880a853b4217a2433d1, type: 3}
+  m_Name: Animation_Attack
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: attack
+  <Clips>k__BackingField:
+  - <Sprite>k__BackingField: {fileID: 21300000, guid: 12f6015b45a44e942ab383b878daf031, type: 3}
+    <Offset>k__BackingField: {x: 0, y: 0}
+  - <Sprite>k__BackingField: {fileID: 21300000, guid: d3e19584cde458241b8c960c823ad2f7, type: 3}
+    <Offset>k__BackingField: {x: 0, y: 0}
+  - <Sprite>k__BackingField: {fileID: 21300000, guid: a47f9c58527315147ab06d07dbc93cf4, type: 3}
+    <Offset>k__BackingField: {x: 0, y: 0}
+  - <Sprite>k__BackingField: {fileID: 21300000, guid: b3af285a438c19a449506bdb883ba6ea, type: 3}
+    <Offset>k__BackingField: {x: 0, y: 0}
+  - <Sprite>k__BackingField: {fileID: 21300000, guid: 366fba9149f3b404dbf7ae1249ac3ad3, type: 3}
+    <Offset>k__BackingField: {x: 0, y: 0}
