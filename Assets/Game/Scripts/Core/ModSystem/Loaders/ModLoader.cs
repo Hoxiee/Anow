@@ -8,6 +8,7 @@ namespace Game.Scripts.Core.ModSystem.Loaders
         private static ModLoader _instance;
         
         [SerializeField] private bool loadMods = true; 
+        [Space]
         [SerializeField] private ModStorageSo modStorage;
 
         public static ModStorageSo ModStorage => _instance.modStorage;
