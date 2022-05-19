@@ -14,7 +14,7 @@ namespace Game.Scripts.Core.MenuManagement
         private static MenuManager _instance;
 
 #if ODIN_INSPECTOR
-        [FoldoutGroup("MENU"), ShowInInspector] private Menu _currentMenu;
+        [FoldoutGroup("MENU"), ShowInInspector, ReadOnly] private Menu _currentMenu;
         [FoldoutGroup("MENU"), SerializeField] private Menu startingMenu;
         [FoldoutGroup("MENU"), SerializeField] private Canvas canvasUI;
         [FoldoutGroup("MENU"), SerializeField] private Menu[] menus;
