@@ -2176,6 +2176,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7961086756983471725, guid: d1b3b35db0cc57f4ca0dcc59153d7a3e, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7961086756983471725, guid: d1b3b35db0cc57f4ca0dcc59153d7a3e, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d1b3b35db0cc57f4ca0dcc59153d7a3e, type: 3}
 --- !u!4 &560921021 stripped
@@ -4216,7 +4220,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <AnimationSpeed>k__BackingField: 1
   <AnimationFramerate>k__BackingField: 1
-  initAnimation: 0
+  initAnimation: 1
   <Animations>k__BackingField:
   - {fileID: 11400000, guid: 3b2fd40a8f27a6144b1fe7f47ec8e639, type: 2}
   - {fileID: 11400000, guid: 9eac74fc3b9816644b643fc9291a6d86, type: 2}
