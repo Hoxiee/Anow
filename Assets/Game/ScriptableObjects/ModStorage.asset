@@ -12,5 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1dfd5c1e6cd499aa4a55721fcbe32cc, type: 3}
   m_Name: ModStorage
   m_EditorClassIdentifier: 
-  openModsFolder: 0
   mods: []
