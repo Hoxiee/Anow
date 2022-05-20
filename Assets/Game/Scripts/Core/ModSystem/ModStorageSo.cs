@@ -9,7 +9,7 @@ namespace Game.Scripts.Core.ModSystem
     [CreateAssetMenu(menuName = "Anow/Mod System/Mod Storage", fileName = "ModStorage", order = 51)]
     public class ModStorageSo : ScriptableObject
     {
-        [FoldoutGroup("MODS"), ListDrawerSettings(ShowIndexLabels = false, DraggableItems = false)] 
+        [FoldoutGroup("MODS"), ListDrawerSettings(DraggableItems = false)] 
         [SerializeField] private List<Mod> mods = new();
 
         public List<Mod> Mods => mods;
@@ -42,7 +42,8 @@ namespace Game.Scripts.Core.ModSystem
         }
 
 #if UNITY_EDITOR
-        [Button("Open Mods Folder", ButtonSizes.Medium)]
+        [PropertyOrder(-1), PropertySpace(4, 4)]
+        [Button("Open Mods Folder", ButtonSizes.Large)]
         public void OpenModsFolder()
         {
             UnityEditor.EditorUtility.RevealInFinder(ModSystemConfig.ModDirectory);
