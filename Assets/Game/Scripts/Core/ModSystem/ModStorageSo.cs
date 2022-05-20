@@ -9,19 +9,26 @@ namespace Game.Scripts.Core.ModSystem
     [CreateAssetMenu(menuName = "Anow/Mod System/Mod Storage", fileName = "ModStorage", order = 51)]
     public class ModStorageSo : ScriptableObject
     {
-        [SerializeField, ListDrawerSettings(DraggableItems = false)] private List<Mod> mods = new();
+        [field: Title("General")]
+        [field: SerializeField, BoxGroup] 
+        public List<Mod> BuiltinMods { get; private set; } = new();
+        [ShowInInspector, ReadOnly, HideInEditorMode, PropertySpace, BoxGroup] 
+        public List<Mod> LoadedMods { get; private set; } = new();
 
-        public List<Mod> Mods => mods;
-        public int ModCount => mods.Count;
+        [Title("All mods")]
+        [ShowInInspector, ReadOnly, PropertySpace(SpaceBefore = 6), ShowIf("@BuiltinMods.Count > 0 || LoadedMods.Count > 0")]
+        public List<Mod> Mods => BuiltinMods.Concat(LoadedMods).ToList();
+
+        public int ModCount => Mods.Count;
 
         public Mod GetMod(string id)
         {
-            return mods.Find(mod => string.Equals(mod.Id, id, StringComparison.CurrentCultureIgnoreCase));
+            return Mods.Find(mod => string.Equals(mod.Id, id, StringComparison.CurrentCultureIgnoreCase));
         }
 
         public void AddMod(Mod mod)
         {
-            if (mods.Contains(mod) || mods.Select(m => m.Id).Contains(mod.Id))
+            if (Mods.Contains(mod) || Mods.Select(m => m.Id).Contains(mod.Id))
             {
                 #if SCRIPT_DEBUG
                 Debug.LogWarning($"[MOD STORAGE] Unable to add \"{mod.Id}\" mod because a mod with similar ID has already been loaded");
@@ -30,14 +37,14 @@ namespace Game.Scripts.Core.ModSystem
                 return;
             }
 
-            mods.Add(mod);
+            Mods.Add(mod);
         }
 
         public void RemoveMod(Mod mod)
         {
-            if (mods.Contains(mod) == false) return;
+            if (Mods.Contains(mod) == false) return;
             
-            mods.Remove(mod);
+            Mods.Remove(mod);
         }
 
 #if UNITY_EDITOR
