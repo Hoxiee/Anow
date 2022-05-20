@@ -27,7 +27,7 @@ namespace Game.Scripts.Core.ModSystem.Base
         public abstract void OnUnload();
 
         [System.Serializable]
-        public class LoadingException
+        public struct LoadingException
         {
             [field: SerializeField] public string Path { get; }
             [field: SerializeField] public string Description { get; }
