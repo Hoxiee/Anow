@@ -13,7 +13,7 @@ namespace Game.Scripts.Core.ModSystem
         [field: Title("General")]
         [field: SerializeField] 
         public List<Mod> BuiltinMods { get; private set; } = new();
-        [ShowInInspector, ReadOnly, HideInEditorMode, PropertySpace] 
+        [field: ShowInInspector, ReadOnly, HideInEditorMode, PropertySpace] 
         public List<Mod> LoadedMods { get; private set; } = new();
 
         [Title("All mods")]
