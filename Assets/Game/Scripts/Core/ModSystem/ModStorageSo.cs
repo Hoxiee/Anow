@@ -9,8 +9,7 @@ namespace Game.Scripts.Core.ModSystem
     [CreateAssetMenu(menuName = "Anow/Mod System/Mod Storage", fileName = "ModStorage", order = 51)]
     public class ModStorageSo : ScriptableObject
     {
-        [FoldoutGroup("MODS"), ListDrawerSettings(DraggableItems = false)] 
-        [SerializeField] private List<Mod> mods = new();
+        [SerializeField, ListDrawerSettings(DraggableItems = false)] private List<Mod> mods = new();
 
         public List<Mod> Mods => mods;
         public int ModCount => mods.Count;

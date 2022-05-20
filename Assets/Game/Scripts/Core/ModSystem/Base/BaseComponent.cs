@@ -7,7 +7,21 @@ namespace Game.Scripts.Core.ModSystem.Base
     public abstract class BaseComponent
     {
         [field: FoldoutGroup("GENERAL"), SerializeField] public string Id { get; private set; }
-        [field: FoldoutGroup("GENERAL"), SerializeField] public string ModId { get; private set; }
+        [field: FoldoutGroup("GENERAL"), ShowInInspector, ReadOnly] public string ModId { get; private set; }
+
+        public void Load()
+        {
+            
+            
+            OnLoad();
+        }
+
+        public void Unload()
+        {
+            
+            
+            OnUnload();
+        }
 
         public abstract void OnLoad();
         public abstract void OnUnload();
