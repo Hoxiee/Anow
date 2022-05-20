@@ -6,13 +6,14 @@ using UnityEngine;
 
 namespace Game.Scripts.Core.ModSystem
 {
+    [HideMonoScript]
     [CreateAssetMenu(menuName = "Anow/Mod System/Mod Storage", fileName = "ModStorage", order = 51)]
     public class ModStorageSo : ScriptableObject
     {
         [field: Title("General")]
-        [field: SerializeField, BoxGroup] 
+        [field: SerializeField] 
         public List<Mod> BuiltinMods { get; private set; } = new();
-        [ShowInInspector, ReadOnly, HideInEditorMode, PropertySpace, BoxGroup] 
+        [ShowInInspector, ReadOnly, HideInEditorMode, PropertySpace] 
         public List<Mod> LoadedMods { get; private set; } = new();
 
         [Title("All mods")]
