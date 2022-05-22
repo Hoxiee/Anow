@@ -34,5 +34,28 @@ namespace Game.Scripts.Core.ModSystem
         
         public static string ModSourcesDirectory => Path.Combine(ModDirectory, "Sources");
         public static string ModUnpackedDirectory => Path.Combine(ModDirectory, "Unpacked");
+
+        private void OnEnable()
+        {
+            CreateModDirectoriesIfNeeded();
+        }
+
+        public static void CreateModDirectoriesIfNeeded()
+        {
+            if (Directory.Exists(ModSystemConfig.ModDirectory))
+            {
+                Directory.CreateDirectory(ModSystemConfig.ModDirectory);
+            }
+
+            if (Directory.Exists(ModSystemConfig.ModSourcesDirectory))
+            {
+                Directory.CreateDirectory(ModSystemConfig.ModSourcesDirectory);
+            }
+
+            if (Directory.Exists(ModSystemConfig.ModUnpackedDirectory))
+            {
+                Directory.CreateDirectory(ModSystemConfig.ModUnpackedDirectory);
+            }
+        }
     }
 }

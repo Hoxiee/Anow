@@ -1,7 +1,7 @@
 ﻿using Game.Scripts._Debug;
 using Game.Scripts.Core.MenuManagement;
 using Game.Scripts.Core.ModSystem;
-using Game.Scripts.Core.ModSystem.Loaders;
+using Game.Scripts.Core.ModSystem.Utility;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace
@@ -9,6 +9,54 @@ namespace CC.Console
 {
     public static class ConsoleCommandsModSystem
     {
+        [RegisterCommand("Mod.Load", Help = "Load mod from mod file (.amod)")]
+        private static void LoadMod(string[] args)
+        {
+            string mod;
+            switch (args.Length)
+            {
+                case 0:
+                    Console.LogError("Too few arguments (args: file.amod)");
+                    return;
+                case 1:
+                    mod = args[0];
+                    break;
+                default:
+                    Console.LogError("Too many arguments (args: file.amod)");
+                    return;
+            }
+
+            if (ModLoader.Load(mod))
+            {
+                Console.Log($"[MOD SYSTEM] Mod \"{mod}\" successful loaded");
+            }
+            else
+            {
+                Console.LogError($"[MOD SYSTEM] Mod \"{mod}\" loaded with error");
+            }
+        }
+
+        [RegisterCommand("Mod.Unload", Help = "Unload mod from ModStorage")]
+        private static void UnloadMod(string[] args)
+        {
+            string mod;
+            switch (args.Length)
+            {
+                case 0:
+                    Console.LogError("Too few arguments (args: modID)");
+                    return;
+                case 1:
+                    mod = args[0];
+                    break;
+                default:
+                    Console.LogError("Too many arguments (args: modID)");
+                    return;
+            }
+
+            ModLoader.Unload(mod);
+            Console.Log($"[MOD SYSTEM] Mod \"{mod}\" successful unloaded");
+        }
+
         [RegisterCommand("Mod.Pack", Help = "Pack mod from directory with source")]
         private static void PackMod(string[] args)
         {
@@ -16,8 +64,8 @@ namespace CC.Console
             switch (args.Length)
             {
                 case 0:
-                    mod = "Anow";
-                    break;
+                    Console.LogError("Too few arguments (args: directory)");
+                    return;
                 case 1:
                     mod = args[0];
                     break;
@@ -26,8 +74,7 @@ namespace CC.Console
                     return;
             }
 
-            var result = ModPacker.Pack(mod);
-            if (result)
+            if (ModPacker.Pack(mod))
             {
                 Console.Log($"[MOD SYSTEM] Mod <color=orange>\"{mod}\"</color> successfully packed");
             }
