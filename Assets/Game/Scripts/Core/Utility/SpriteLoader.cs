@@ -11,10 +11,21 @@ namespace Game.Scripts.Core.Utility
 
             if (!File.Exists(path) || !texture.LoadImage(File.ReadAllBytes(path))) return null;
 
-            var sprite = Sprite.Create(texture, 
-                new Rect(0, 0, texture.width, texture.height), 
-                new Vector2(0.5f, 0.5f), 
-                100.0f);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), 
+                new Vector2(0.5f, 0.5f), 100.0f);
+            sprite.texture.filterMode = filterMode;
+
+            return sprite;
+        }
+
+        public static Sprite TryLoadSprite(byte[] bytes, FilterMode filterMode = FilterMode.Point)
+        {
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, true);
+
+            if (!texture.LoadImage(bytes)) return null;
+
+            var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), 
+                new Vector2(0.5f, 0.5f), 100.0f);
             sprite.texture.filterMode = filterMode;
 
             return sprite;
