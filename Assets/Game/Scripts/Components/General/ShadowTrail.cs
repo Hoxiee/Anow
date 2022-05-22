@@ -55,6 +55,7 @@ namespace Game.Scripts.Components.General
             else
             {
                 var tween = shadowRenderer.DOFade(0f, destroyTime);
+                
                 tween.onComplete += () => Destroy(shadow);
             }
         }

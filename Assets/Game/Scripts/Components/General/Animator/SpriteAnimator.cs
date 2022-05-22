@@ -20,17 +20,15 @@ namespace Game.Scripts.Components.General.Animator
             _position = _spriteRenderer.transform.localPosition;
         }
 
-        protected override void RenderFrame()
+        protected override void RenderFrame(Sprite frame, Vector2 offset)
         {
-            _spriteRenderer.sprite = CurrentAnimation.Clips[CurrentFrame].Sprite;
-            _spriteRenderer.transform.localPosition = new Vector3(
-                _position.x + CurrentAnimation.Clips[CurrentFrame].Offset.x,
-                _position.y + CurrentAnimation.Clips[CurrentFrame].Offset.y);
+            _spriteRenderer.sprite = frame;
+            _spriteRenderer.transform.localPosition = new Vector3(_position.x + offset.x, _position.y + offset.y);
         }
 
 #if UNITY_EDITOR && ODIN_INSPECTOR
         [FoldoutGroup("DEBUG")]
-        [Button("Start animation", ButtonStyle.FoldoutButton), EnableIf("@UnityEngine.Application.isPlaying")]
+        [Button("Start animation", ButtonStyle.FoldoutButton, Expanded = true), DisableInEditorMode]
         private void DebugStartAnimation(string animationName, bool startRepeated)
         {
             Debug.Log($"[DEBUG] Starting \"{animationName}\" animation");
@@ -39,7 +37,7 @@ namespace Game.Scripts.Components.General.Animator
         }
 
         [FoldoutGroup("DEBUG")]
-        [Button("Stop animation"), EnableIf("@UnityEngine.Application.isPlaying")]
+        [Button("Stop animation"), DisableInEditorMode]
         private void DebugStopAnimation()
         {
             Debug.Log($"[DEBUG] Stopping current animation");
@@ -48,7 +46,7 @@ namespace Game.Scripts.Components.General.Animator
         }
 
         [FoldoutGroup("DEBUG")]
-        [Button("Continue animation"), EnableIf("@UnityEngine.Application.isPlaying")]
+        [Button("Continue animation"), DisableInEditorMode]
         private void DebugContinueAnimation()
         {
             Debug.Log($"[DEBUG] Current animation continued");
@@ -56,7 +54,7 @@ namespace Game.Scripts.Components.General.Animator
         }
 
         [FoldoutGroup("DEBUG")]
-        [Button("Pause animation"), EnableIf("@UnityEngine.Application.isPlaying")]
+        [Button("Pause animation"), DisableInEditorMode]
         private void DebugPauseAnimation()
         {
             Debug.Log($"[DEBUG] Current animation paused");

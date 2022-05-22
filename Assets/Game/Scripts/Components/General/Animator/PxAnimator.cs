@@ -207,7 +207,7 @@ namespace Game.Scripts.Components.General.Animator
         {
             if (IncreaseFrame() == false) return;
 
-            RenderFrame();
+            RenderFrame(CurrentAnimation.Clips[CurrentFrame].Sprite, CurrentAnimation.Clips[CurrentFrame].Offset);
 
             if (CurrentFrame != NextFrame) return;
 
@@ -237,6 +237,6 @@ namespace Game.Scripts.Components.General.Animator
             return true;
         }
 
-        protected abstract void RenderFrame();
+        protected abstract void RenderFrame(Sprite frame, Vector2 offset);
     }
 }
