@@ -95,8 +95,8 @@ namespace Game.Scripts.Components.UI.Animations
                     else
                     {
                         var tween = rect
-                            .DOAnchorPos(rollback ? anchored.defaultPos : anchored.targetPos, anchored.duration)
-                            .SetDelay(anchored.delay);
+                        .DOAnchorPos(rollback ? anchored.defaultPos : anchored.targetPos, anchored.duration)
+                        .SetDelay(anchored.delay);
 
                         if (anchored.curve.length > 0)
                         {
