@@ -1,7 +1,6 @@
 ﻿using System;
 using Discord;
 using Game.Scripts.Core.ModSystem;
-using Game.Scripts.Core.ModSystem.Loaders;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -118,8 +117,8 @@ namespace Game.Scripts.Core.Integrations.Discord
                     LargeImage = _instance.largeImage,
                     LargeText = $"Anow v{Application.version}",
                     SmallImage = _instance.smallImage,
-                    SmallText = ModLoader.ModStorage.ModCount > 0
-                        ? $"Loaded mods: {ModLoader.ModStorage.ModCount}"
+                    SmallText = ModLoader.ModStorage.Mods.Count > 0
+                        ? $"Loaded mods: {ModLoader.ModStorage.Mods.Count}"
                         : "Not loaded mods"
                 },
                 Timestamps =
