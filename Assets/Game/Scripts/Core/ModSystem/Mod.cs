@@ -19,6 +19,9 @@ namespace Game.Scripts.Core.ModSystem
         [field: HorizontalGroup(Width = 0.05f), ShowInInspector, ReadOnly, HideLabel] [YamlIgnore]
         public bool Enabled { get; private set; }
 
+        [field: ShowInInspector, ReadOnly] [YamlIgnore]
+        public bool Verified { get; private set; }
+        
         [field: ShowInInspector, ReadOnly, HideInEditorMode] [YamlIgnore]
         public bool Initialized { get; private set; }
 
@@ -69,8 +72,7 @@ namespace Game.Scripts.Core.ModSystem
         #region GROUP METADATA
 
         [field: FoldoutGroup("METADATA"), ShowIf("$Id")]
-        [field: ShowInInspector, ReadOnly]
-        [YamlIgnore]
+        [field: ShowInInspector, ReadOnly] [YamlIgnore]
         public string ModFile { get; private set; }
 
         [field: FoldoutGroup("METADATA"), ShowIf("$Id")]
@@ -87,49 +89,17 @@ namespace Game.Scripts.Core.ModSystem
 
         #endregion
 
-        public void Init(string modFile, string hashSum)
+        public void Init(string modFile, string hashSum, string verificationHashSum = null)
         {
             if (Initialized) return;
 
+            Initialized = VerifyModData();
+
+            if (!Initialized) return;
+            
             ModFile = modFile;
             HashSum = hashSum;
-
-            #region 
-            
-            if (Regex.IsMatch(Id, @"^[a-zA-Z]([a-zA-Z0-9]*_?[a-zA-Z0-9]+)*$"))
-            {
-                Id = Id.ToLower();
-            }
-            else
-            {
-                #if UNITY_EDITOR
-                Debug.LogError($"[MOD LOADER][ERROR]({Id}) Mod ID is incorrect");
-                #endif
-
-                return;
-            }
-
-            if (string.IsNullOrEmpty(Version))
-            {
-                #if UNITY_EDITOR
-                Debug.LogError($"[MOD LOADER][ERROR]({Id}) Mod version is empty");
-                #endif
-
-                return;
-            }
-
-            if (GameVersions.Length == 0 || GameVersions.Contains(Application.version))
-            {
-                #if UNITY_EDITOR
-                Debug.LogError($"[MOD LOADER][ERROR]({Id}) The mod is incompatible with this version of the game ({Application.version})");
-                #endif
-
-                return;
-            }
-            
-            #endregion
-
-            Initialized = true;
+            Verified = hashSum == verificationHashSum;
         }
 
         public bool Enable()
@@ -163,17 +133,58 @@ namespace Game.Scripts.Core.ModSystem
             
             Icon = icon;
         }
-        
+
         // TODO: Make async
         private void LoadComponents()
         {
             
         }
-        
+
         // TODO: Make async
         private void UnloadComponents()
         {
             
         }
+
+        #region Helpers
+        
+        private bool VerifyModData()
+        {
+            // * ID verification
+            if (!Regex.IsMatch(Id, @"^[a-zA-Z]([a-zA-Z0-9]*_?[a-zA-Z0-9]+)*$"))
+            {
+                #if UNITY_EDITOR
+                Debug.LogError($"[MOD LOADER][ERROR]({Id}) Mod ID is incorrect");
+                #endif
+
+                return false;
+            }
+
+            Id = Id.ToLower();
+
+            // * Version verification
+            if (string.IsNullOrEmpty(Version))
+            {
+                #if UNITY_EDITOR
+                Debug.LogError($"[MOD LOADER][ERROR]({Id}) Mod version is empty");
+                #endif
+
+                return false;
+            }
+
+            // * Game Version verification
+            if (GameVersions.Length == 0 || GameVersions.Contains(Application.version))
+            {
+                #if UNITY_EDITOR
+                Debug.LogError($"[MOD LOADER][ERROR]({Id}) The mod is incompatible with this version of the game ({Application.version})");
+                #endif
+
+                return false;
+            }
+
+            return true;
+        }
+        
+        #endregion
     }
 }
