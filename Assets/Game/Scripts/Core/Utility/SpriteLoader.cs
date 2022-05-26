@@ -7,6 +7,8 @@ namespace Game.Scripts.Core.Utility
     {
         public static Sprite TryLoadSprite(string path, FilterMode filterMode = FilterMode.Point)
         {
+            if (string.IsNullOrEmpty(path)) return null;
+            
             var texture = new Texture2D(2, 2, TextureFormat.RGBA32, true);
 
             if (!File.Exists(path) || !texture.LoadImage(File.ReadAllBytes(path))) return null;
@@ -20,6 +22,8 @@ namespace Game.Scripts.Core.Utility
 
         public static Sprite TryLoadSprite(byte[] bytes, FilterMode filterMode = FilterMode.Point)
         {
+            if (bytes.Length == 0) return null;
+
             var texture = new Texture2D(2, 2, TextureFormat.RGBA32, true);
 
             if (!texture.LoadImage(bytes)) return null;
@@ -33,6 +37,8 @@ namespace Game.Scripts.Core.Utility
 
         public static Texture2D TryLoadTexture2D(string path, FilterMode filterMode = FilterMode.Point)
         {
+            if (string.IsNullOrEmpty(path)) return null;
+            
             var texture = new Texture2D(2, 2, TextureFormat.RGBA32, true);
 
             if (!File.Exists(path) || !texture.LoadImage(File.ReadAllBytes(path))) return null;

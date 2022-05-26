@@ -1,8 +1,8 @@
 ﻿using System;
 using System.IO;
 using System.IO.Compression;
-using System.Linq;
 using System.Security.Cryptography;
+using Game.Scripts.Core.ModSystem.Components.Base;
 using Game.Scripts.Core.Utility;
 using UnityEngine;
 using YamlDotNet.Serialization;
@@ -36,8 +36,6 @@ namespace Game.Scripts.Core.ModSystem
 
             ModSystemConfig.CreateModDirectoriesIfNeeded();
 
-            ModStorage.LoadBuiltinMods();
-
             if (loadMods) LoadMods();
         }
 
@@ -68,97 +66,86 @@ namespace Game.Scripts.Core.ModSystem
                 // "Mod's file was not found at the specified path"
                 return false;
             }
+            
+            ZipArchive zip;
 
             try
             {
-                using var zip = ZipFile.OpenRead(modFilePath);
-
-                var modInfo = zip.GetEntry("modinfo.yaml");
-
-                if (modInfo == null)
-                {
-                    // "File modinfo.yaml was not found in mod"
-                    return false;
-                }
-
-                var mod = ReadModInfoFromZipArchiveEntry(modInfo);
-
-                if (mod == null)
-                {
-                    // "Mod was read with an error"
-                    return false;
-                }
-
-                foreach (var entry in zip.Entries)
-                {
-                    var path = entry.FullName.Split('/', StringSplitOptions.RemoveEmptyEntries);
-
-                    switch (path.Length)
-                    {
-                        #region Reader -> Component
-                        case 4 when path[0].ToLower() == "components":
-                        {
-                            if (loadEnabled &&
-                                mod.ComponentLoadingData != null &&
-                                mod.ComponentLoadingData.ContainsKey(path[1].ToLower()) &&
-                                mod.ComponentLoadingData[path[1].ToLower()]
-                                    .Contains($"{path[2].ToLower()}/{path[3].ToLower()}"))
-                            {
-                                Debug.LogWarning($"Component: <color=orange>{entry.FullName}</color>"); // ! 
-                                
-                            }
-
-                            continue;
-                        }
-                        #endregion
-                        #region Reader -> Images
-                        case 2 when path[0].ToLower() == "images" &&
-                                    (path[1].ToLower().EndsWith(".png") || path[1].ToLower().EndsWith(".jpg")):
-                        {
-                            Debug.LogWarning($"Image: <color=orange>{entry.FullName}</color>"); // ! 
-
-                            var image = ReadSpriteFromZipArchiveEntry(entry);
-
-                            if (image != null)
-                            {
-                                mod.Images.Add(image);
-                            }
-
-                            continue;
-                        }
-                        #endregion
-                        #region Reader -> Icon
-                        case 1 when entry.FullName.ToLower() is "icon.png" or "icon.jpg":
-                        {
-                            Debug.LogWarning($"Icon: <color=orange>{entry.FullName}</color>"); // ! 
-
-                            mod.AddIconIfNull(ReadSpriteFromZipArchiveEntry(entry));
-
-                            continue;
-                        }
-                        #endregion
-                        default:
-                        {
-                            Debug.LogWarning($"<color=red>Another Entry</color>: <color=orange>{entry.FullName}</color>");
-                            break;
-                        }
-                    }
-                }
-
-                mod.Init(modFile, ComputeMD5CheckSum(modFilePath));
-
-                if (mod.Initialized == false)
-                {
-                    // "Mod was not initialized"
-                    return false;
-                }
-
-                ModStorage.Add(mod);
+                zip = ZipFile.OpenRead(modFilePath);
             }
             catch
             {
                 return false;
             }
+
+            var modInfo = zip.GetEntry("modinfo.yaml");
+
+            if (modInfo == null)
+            {
+                // "File modinfo.yaml was not found in mod"
+                return false;
+            }
+
+            var mod = ReadModInfoFromZipArchiveEntry(modInfo);
+
+            if (mod == null)
+            {
+                // "Mod was read with an error"
+                return false;
+            }
+
+            foreach (var entry in zip.Entries)
+            {
+                var path = entry.FullName.Split('/', StringSplitOptions.RemoveEmptyEntries);
+
+                switch (path[0].ToLower(), path.Length)
+                {
+                    case ("components", >= 4):
+                    {
+                        Debug.LogWarning($"Component: <color=orange>{entry.FullName}</color>"); // ! 
+
+                        switch (path[1].ToLower())
+                        {
+                            case "characters":
+                                
+                                break;
+                            case "enemies":
+                                
+                                break;
+                            default: break;
+                        }
+
+                        continue;
+                    }
+                    case ("images", 2) when path[1].EndsWith(".png") || path[1].EndsWith(".jpg"):
+                    {
+                        Debug.LogWarning($"Images: <color=orange>{entry.FullName}</color>"); // ! 
+
+                        var image = ReadSpriteFromZipArchiveEntry(entry);
+
+                        if (image != null)
+                        {
+                            mod.Images.Add(image);
+                        }
+
+                        continue;
+                    }
+                    case ("icon.png" or "icon.jpg", 1):
+                    {
+                        Debug.LogWarning($"Icon: <color=orange>{entry.FullName}</color>"); // ! 
+
+                        mod.AddIconIfNull(ReadSpriteFromZipArchiveEntry(entry));
+                        
+                        continue;
+                    }
+                }
+
+                Debug.LogWarning($"<color=red>Another</color>: <color=orange>{entry.FullName}</color>");
+            }
+            
+            zip.Dispose();
+
+            _instance.modStorage.Add(mod);
 
             return true;
         }
@@ -167,17 +154,17 @@ namespace Game.Scripts.Core.ModSystem
         {
             if (string.IsNullOrEmpty(modId)) return false;
 
-            var mod = ModStorage.LoadedMods.Find(m => 
-                string.Equals(m.Id, modId, StringComparison.CurrentCultureIgnoreCase));
+            var mod = ModStorage.LoadedMods
+                .Find(m => string.Equals(m.Id, modId, StringComparison.CurrentCultureIgnoreCase));
 
             if (mod == null) return false;
 
             mod.Disable();
-            ModStorage.Remove(mod);
+            _instance.modStorage.Remove(mod);
 
             return true;
         }
-
+        
         #region Helpers
 
         public static string ComputeMD5CheckSum(string filePath)
@@ -201,15 +188,19 @@ namespace Game.Scripts.Core.ModSystem
         {
             if (entry == null) return null;
 
-            using var stream = entry.Open();
-            using var reader = new StreamReader(stream);
+            try
+            {
+                using var stream = entry.Open();
+                using var reader = new StreamReader(stream);
 
-            var mod = new DeserializerBuilder()
-                .WithNamingConvention(UnderscoredNamingConvention.Instance)
-                .Build()
-                .Deserialize<Mod>(reader.ReadToEnd());
-
-            return mod;
+                return new DeserializerBuilder()
+                    .WithNamingConvention(UnderscoredNamingConvention.Instance).Build()
+                    .Deserialize<Mod.Builder>(reader.ReadToEnd()).Build();
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         private static Sprite ReadSpriteFromZipArchiveEntry(ZipArchiveEntry entry)
@@ -223,6 +214,11 @@ namespace Game.Scripts.Core.ModSystem
 
             var result = SpriteLoader.TryLoadSprite(ms.ToArray());
             return result;
+        }
+        
+        private static T ReadComponentFromZipArchiveEntry<T>(ZipArchiveEntry entry) where T : BasicModComponent
+        {
+            return null;
         }
 
         #endregion

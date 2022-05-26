@@ -5,7 +5,6 @@ using System.Linq;
 using Game.Scripts.Core.ModSystem.Utility;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using YamlDotNet.Serialization;
 
 namespace Game.Scripts.Core.ModSystem
 {
@@ -41,8 +40,6 @@ namespace Game.Scripts.Core.ModSystem
                 return;
             }
 
-            if (mod.Initialized == false) return;
-
             LoadedMods.Add(mod);
         }
 
@@ -63,14 +60,7 @@ namespace Game.Scripts.Core.ModSystem
             LoadedMods.Clear();
         }
         
-        public void LoadBuiltinMods()
-        {
-            foreach (var mod in BuiltinMods)
-            {
-                mod.Enable();
-            }
-        }
-
+        #region UNITY_EDITOR
 #if UNITY_EDITOR
         [FoldoutGroup("MOD CONTROL"), PropertyOrder(-5), PropertySpace(4, 4)]
         [Button(ButtonSizes.Large)]
@@ -85,7 +75,9 @@ namespace Game.Scripts.Core.ModSystem
         {
             if (string.IsNullOrEmpty(modSource)) return;
 
-            if (!Directory.Exists(Path.Combine(ModSystemConfig.ModSourcesDirectory, modSource))) return;
+            var modPath = Path.Combine(ModSystemConfig.ModSourcesDirectory, modSource);
+
+            if (!Directory.Exists(modPath)) return;
 
             var result = ModPacker.Pack(modSource);
             if (result)
@@ -103,8 +95,10 @@ namespace Game.Scripts.Core.ModSystem
         public void UnpackMod(string modFile)
         {
             if (string.IsNullOrEmpty(modFile)) return;
+
+            var sourcePath = Path.Combine(ModSystemConfig.ModDirectory, modFile);
             
-            if (!File.Exists(Path.Combine(ModSystemConfig.ModDirectory, modFile))) return;
+            if (!File.Exists(sourcePath)) return;
 
             ModPacker.Unpack(modFile);
         }
@@ -115,5 +109,6 @@ namespace Game.Scripts.Core.ModSystem
             Clear();
         }
 #endif
+        #endregion
     }
 }

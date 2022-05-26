@@ -10,7 +10,7 @@ namespace Game.Scripts.Components.General.Animator
     public class PxAnimation : ScriptableObject
     {
         [field: SerializeField] public string Name { get; private set; }
-        [field: SerializeField, ListDrawerSettings(DraggableItems = false)] public List<Clip> Clips { get; private set; }
+        [field: SerializeField] public List<Clip> Clips { get; private set; }
 
         public PxAnimation(string name, List<Clip> clips)
         {
@@ -21,8 +21,13 @@ namespace Game.Scripts.Components.General.Animator
         [System.Serializable]
         public struct Clip
         {
+            #if ODIN_INSPECTOR
             [field: SerializeField, PreviewField(ObjectFieldAlignment.Right)] public Sprite Sprite { get; private set; }
             [field: SerializeField] public Vector2 Offset { get; private set; }
+            #else
+            [field: SerializeField] public Sprite Sprite { get; private set; }
+            [field: SerializeField] public Vector2 Offset { get; private set; }
+            #endif
 
             public Clip(Sprite sprite, Vector2 offset)
             {

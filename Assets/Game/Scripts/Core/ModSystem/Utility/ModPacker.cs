@@ -1,7 +1,6 @@
 ﻿using System.IO;
 using System.IO.Compression;
 using UnityEngine;
-using YamlDotNet.Core;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 using CompressionLevel = System.IO.Compression.CompressionLevel;
@@ -16,7 +15,7 @@ namespace Game.Scripts.Core.ModSystem.Utility
         {
             foreach (var directory in Directory.GetDirectories(ModSystemConfig.ModSourcesDirectory))
             {
-                if (File.Exists(Path.Combine(ModSystemConfig.ModSourcesDirectory, directory, "modinfo.yaml"))) 
+                if (File.Exists(Path.Combine(ModSystemConfig.ModSourcesDirectory, directory, "modinfo.yaml")))
                     continue;
 
                 Pack(directory);
@@ -43,27 +42,13 @@ namespace Game.Scripts.Core.ModSystem.Utility
             Mod mod;
             using (var reader = new StreamReader(modInfo))
             {
-                try
-                {
-                    mod = new DeserializerBuilder()
-                        .WithNamingConvention(UnderscoredNamingConvention.Instance)
-                        .Build()
-                        .Deserialize<Mod>(reader.ReadToEnd());
-                }
-                catch (YamlException e)
-                {
-                    #if UNITY_EDITOR
-                    Debug.Log($"[EDITOR][MOD SYSTEM] {e.Message} Start: {e.Start}, End: {e.End}");
-                    #endif
-                    
-                    return false;
-                }
+                mod = new DeserializerBuilder()
+                    .WithNamingConvention(UnderscoredNamingConvention.Instance).Build()
+                    .Deserialize<Mod.Builder>(reader.ReadToEnd()).Build();
             }
 
-            if (string.IsNullOrEmpty(mod.Id) || 
-                string.IsNullOrEmpty(mod.Name) || 
-                string.IsNullOrEmpty(mod.Version) || 
-                mod.GameVersions.Length == 0) return false;
+            if (string.IsNullOrEmpty(mod.Id) || string.IsNullOrEmpty(mod.Name) || 
+                string.IsNullOrEmpty(mod.Version) || mod.GameVersions.Length == 0) return false;
 
             var modArchive = Path
                 .Combine(ModSystemConfig.ModDirectory, $"{mod.Id}_{mod.Version}-{Application.version}.amod");
@@ -71,7 +56,7 @@ namespace Game.Scripts.Core.ModSystem.Utility
             try
             {
                 if (File.Exists(modArchive))File.Delete(modArchive);
-                
+
                 ZipFile.CreateFromDirectory(directory, modArchive, CompressionLevel.Optimal, false);
             }
             catch
